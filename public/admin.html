@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Администрирование — Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Тема и размер текста — до отрисовки страницы, чтобы не было мигания -->
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Smart Hospital<span>Администрирование</span></div>
+    <div class="userbox" id="userbox"></div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="stats-tab">Статистика</button>
+      <button class="tab" data-tab="departments-tab">Отделения и койки</button>
+      <button class="tab" data-tab="users-tab">Пользователи</button>
+    </div>
+
+    <!-- Статистика: агрегации MongoDB -->
+    <section id="stats-tab">
+      <div class="grid grid-4" id="kpis" style="margin-bottom:20px"></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h2>Загрузка врачей за 7 дней</h2>
+          <div class="chart-box"><canvas id="load-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Топ-10 диагнозов</h2>
+          <div class="chart-box"><canvas id="diagnoses-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Занятость коек</h2>
+          <div class="chart-box"><canvas id="beds-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Непринятые тревоги по отделениям</h2>
+          <div id="alerts-table" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отделения: палаты и койки -->
+    <section id="departments-tab" class="hidden">
+      <div class="card hidden" id="bed-patient" style="margin-bottom:20px">
+        <div class="card-header">
+          <div id="bed-patient-title"></div>
+          <button class="btn btn-outline btn-sm" id="bed-patient-close">Закрыть</button>
+        </div>
+        <div id="bed-patient-vitals"></div>
+      </div>
+      <div id="departments" class="grid grid-2"></div>
+    </section>
+
+    <!-- Пользователи -->
+    <section id="users-tab" class="hidden">
+      <div class="grid grid-3">
+        <div class="card span-2">
+          <div class="card-header">
+            <h2>Пользователи</h2>
+            <select id="role-filter" style="width:auto">
+              <option value="">Все роли</option>
+              <option value="admin">Администраторы</option>
+              <option value="doctor">Врачи</option>
+              <option value="patient">Пациенты</option>
+            </select>
+          </div>
+          <div id="users" class="table-wrap"></div>
+        </div>
+        <form class="card" id="doctor-form">
+          <h2>Добавить врача</h2>
+          <div class="field"><label for="d-fullName">ФИО</label><input id="d-fullName" name="fullName" required></div>
+          <div class="field"><label for="d-specialty">Специальность</label><input id="d-specialty" name="specialty" required placeholder="например, кардиолог"></div>
+          <div class="field"><label for="d-department">Отделение</label><select id="d-department" name="departmentId" required></select></div>
+          <div class="grid grid-2" style="gap:12px">
+            <div class="field"><label for="d-cabinet">Кабинет</label><input id="d-cabinet" name="cabinet"></div>
+            <div class="field">
+              <label for="d-shift">Смена (пн–пт)</label>
+              <select id="d-shift" name="shift">
+                <option value="morning">09:00–13:00</option>
+                <option value="afternoon">14:00–18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="d-login">Логин</label><input id="d-login" name="login" required minlength="3"></div>
+          <div class="field"><label for="d-password">Пароль</label><input id="d-password" name="password" type="password" required minlength="8" autocomplete="new-password"></div>
+          <button class="btn" type="submit" style="width:100%">Создать</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/vitals-chart.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

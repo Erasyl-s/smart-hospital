@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет врача — Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Тема и размер текста — до отрисовки страницы, чтобы не было мигания -->
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Smart Hospital<span id="doctor-info">Кабинет врача</span></div>
+    <div class="userbox" id="userbox"></div>
+  </header>
+
+  <main class="container grid grid-2">
+    <section class="card">
+      <div class="card-header">
+        <h2>Активные тревоги</h2>
+        <span class="small muted" id="live-status">подключение…</span>
+      </div>
+      <div id="alerts"></div>
+    </section>
+
+    <section class="card">
+      <h2>Записи на сегодня</h2>
+      <div id="today" class="table-wrap"></div>
+    </section>
+
+    <!-- Карточка пациента: показывается по клику на пациента -->
+    <section class="card span-2 hidden" id="patient-card">
+      <div class="card-header">
+        <div id="patient-title"></div>
+        <div class="row">
+          <button class="btn" id="new-visit-btn">Запись о визите</button>
+          <button class="btn btn-outline" id="close-card-btn">Закрыть</button>
+        </div>
+      </div>
+
+      <form id="visit-form" class="hidden card" style="background:var(--surface-2);margin-bottom:16px">
+        <h3 id="visit-title">Запись о визите</h3>
+        <div class="field">
+          <label for="complaints">Жалобы</label>
+          <textarea id="complaints" placeholder="Со слов пациента"></textarea>
+        </div>
+        <label>Диагнозы (код МКБ-10 и название; первый — основной)</label>
+        <div id="diagnoses"></div>
+        <button type="button" class="btn-link small" id="add-diagnosis">+ добавить диагноз</button>
+        <label style="margin-top:12px">Назначения</label>
+        <div id="prescriptions"></div>
+        <button type="button" class="btn-link small" id="add-prescription">+ добавить назначение</button>
+        <div class="row" style="margin-top:16px">
+          <button class="btn" type="submit">Сохранить в медкарту</button>
+          <button class="btn btn-outline" type="button" id="cancel-visit">Отмена</button>
+        </div>
+      </form>
+
+      <div class="grid grid-2">
+        <div>
+          <div class="card-header">
+            <h3 style="margin:0">Показатели</h3>
+            <div id="card-vitals-controls"></div>
+          </div>
+          <div id="card-vitals"></div>
+        </div>
+        <div>
+          <h3>Тревоги пациента</h3>
+          <div id="card-alerts"></div>
+        </div>
+      </div>
+      <h3 style="margin-top:20px">Медкарта</h3>
+      <div id="card-records"></div>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-header">
+        <h2>Мои пациенты</h2>
+        <input id="patient-filter" placeholder="Поиск по ФИО" style="max-width:260px">
+      </div>
+      <div id="patients" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/vitals-chart.js"></script>
+  <script src="/js/doctor.js"></script>
+</body>
+</html>

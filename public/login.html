@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Тема и размер текста — до отрисовки страницы, чтобы не было мигания -->
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <div class="page-tools" id="page-tools"></div>
+  <main class="auth-page">
+    <div class="card auth-card">
+      <div class="auth-title">
+        <span class="brand">Smart Hospital</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="login-section">Вход</button>
+        <button class="tab" data-tab="register-section">Регистрация пациента</button>
+      </div>
+
+      <div id="message"></div>
+
+      <form id="login-section" autocomplete="on">
+        <div class="field">
+          <label for="login">ИИН или логин</label>
+          <input id="login" name="login" required autocomplete="username" placeholder="Пациенты — ИИН, сотрудники — логин">
+        </div>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn" style="width:100%" type="submit">Войти</button>
+      </form>
+
+      <form id="register-section" class="hidden">
+        <div class="field">
+          <label for="r-fullName">ФИО</label>
+          <input id="r-fullName" name="fullName" required>
+        </div>
+        <div class="field">
+          <label for="r-iin">ИИН — будет вашим логином</label>
+          <input id="r-iin" name="iin" required pattern="\d{12}" maxlength="12" inputmode="numeric" title="12 цифр" autocomplete="username">
+        </div>
+        <div class="grid grid-2" style="gap:12px">
+          <div class="field">
+            <label for="r-birthDate">Дата рождения</label>
+            <input id="r-birthDate" name="birthDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="r-gender">Пол</label>
+            <select id="r-gender" name="gender" required>
+              <option value="F">Женский</option>
+              <option value="M">Мужской</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-phone">Телефон</label>
+          <input id="r-phone" name="phone" type="tel" placeholder="+7 7__ ___ __ __">
+        </div>
+        <div class="field">
+          <label for="r-password">Пароль (не короче 8 символов)</label>
+          <input id="r-password" name="password" type="password" required minlength="8" autocomplete="new-password">
+        </div>
+        <button class="btn" style="width:100%" type="submit">Зарегистрироваться</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

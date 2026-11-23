@@ -1,0 +1,431 @@
+/* Smart Hospital — общий стиль всех страниц */
+
+/* Все цвета — переменные. Темы меняют только значения переменных, вёрстка одна.
+   Атрибуты data-theme и data-contrast на <html> ставит js/theme.js */
+
+/* ---------- Светлая тема (по умолчанию) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #1d2733;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ccfbf1;
+  --on-accent: #ffffff; /* текст на кнопке цвета accent */
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --chart-1: #0f766e; /* цвета столбцов на графиках админки */
+  --chart-2: #5eead4;
+  --chart-3: #cbd5e1;
+  --chart-grid: #e2e8f0;
+  --radius: 10px;
+  --border-width: 1px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* ---------- Тёмная тема ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark; /* тёмные полосы прокрутки, календарь в <input type="date"> и т.п. */
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --surface-2: #1b2539;
+  --text: #e5e9f0;
+  --muted: #94a3b8;
+  --border: #2a3550;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --on-accent: #042f2a;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.16);
+  --chart-1: #2dd4bf;
+  --chart-2: #0f766e;
+  --chart-3: #475569;
+  --chart-grid: #26314a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Высокий контраст (версия для слабовидящих), светлый ---------- */
+:root[data-contrast="on"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --text: #000000;
+  --muted: #1a1a1a;
+  --border: #000000;
+  --accent: #00514a;
+  --accent-hover: #003a35;
+  --accent-soft: #d6f2ee;
+  --on-accent: #ffffff;
+  --danger: #a00000;
+  --danger-soft: #ffe0e0;
+  --warning: #6b3f00;
+  --warning-soft: #fff0c2;
+  --ok: #0a5a1e;
+  --ok-soft: #d8f5df;
+  --chart-1: #00514a;
+  --chart-2: #6cc8bc;
+  --chart-3: #9a9a9a;
+  --chart-grid: #8c8c8c;
+  --border-width: 2px;
+  --shadow: none;
+}
+
+/* ---------- Высокий контраст, тёмный ---------- */
+:root[data-contrast="on"][data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #161616;
+  --text: #ffffff;
+  --muted: #f0f0f0;
+  --border: #ffffff;
+  --accent: #5eead4;
+  --accent-hover: #99f6e4;
+  --accent-soft: #0d3b36;
+  --on-accent: #000000;
+  --danger: #ff8a8a;
+  --danger-soft: #3d0000;
+  --warning: #ffd166;
+  --warning-soft: #3a2a00;
+  --ok: #7dff9e;
+  --ok-soft: #00330f;
+  --chart-1: #5eead4;
+  --chart-2: #1f8f80;
+  --chart-3: #8a8a8a;
+  --chart-grid: #6b6b6b;
+}
+
+/* В режиме контраста: толстые рамки, подчёркнутые ссылки, без мелкого серого текста */
+:root[data-contrast="on"] .card,
+:root[data-contrast="on"] .vital-tile,
+:root[data-contrast="on"] .bed,
+:root[data-contrast="on"] .slot,
+:root[data-contrast="on"] th,
+:root[data-contrast="on"] td,
+:root[data-contrast="on"] .list-item,
+:root[data-contrast="on"] .topbar { border-width: var(--border-width); border-color: var(--border); }
+:root[data-contrast="on"] .btn-link { text-decoration: underline; }
+:root[data-contrast="on"] .badge { border: 1px solid currentColor; }
+:root[data-contrast="on"] .small { font-size: 0.875rem; }
+
+/* Заметная рамка фокуса для управления с клавиатуры (Tab) — во всех темах */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:root[data-contrast="on"] :focus-visible { outline-width: 4px; }
+
+/* Пользователь попросил систему уменьшить движение — убираем анимации и плавную прокрутку */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+h1 { font-size: 1.375rem; }
+h2 { font-size: 1.125rem; }
+h3 { font-size: 0.9375rem; }
+p { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.8125rem; }
+.hidden { display: none !important; }
+
+/* ---------- Шапка ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-weight: 700; color: var(--accent); font-size: 1.0625rem; }
+.brand span { color: var(--text); font-weight: 400; margin-left: 8px; font-size: 0.875rem; }
+.userbox { display: flex; align-items: center; gap: 12px; font-size: 0.875rem; flex-wrap: wrap; }
+/* При крупном тексте элементы шапки не рвутся посередине, а целиком переносятся на вторую строку */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.brand, .userbox > * { white-space: nowrap; }
+@media (max-width: 600px) {
+  .brand span { display: none; }
+  .userbox { gap: 8px; font-size: 0.8125rem; }
+  .userbox .muted { display: none; }
+}
+
+/* ---------- Раскладка ---------- */
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.span-2 { grid-column: span 2; }
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .span-2 { grid-column: auto; }
+  .container { padding: 16px; }
+  .topbar { padding: 12px 16px; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-width: 0;
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.card-header h2 { margin: 0; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.stack > * + * { margin-top: 10px; }
+
+/* ---------- Вкладки ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab {
+  border: none;
+  background: none;
+  padding: 10px 16px;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* ---------- Формы ---------- */
+label { display: block; font-size: 0.8125rem; color: var(--muted); margin-bottom: 4px; }
+.field { margin-bottom: 12px; }
+/* Текстовые поля (переключатели и ползунки оформлены отдельно ниже) */
+input:not([type="checkbox"]):not([type="range"]), select, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px 10px;
+  border: var(--border-width) solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+input:not([type="checkbox"]):not([type="range"]):focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+textarea { resize: vertical; min-height: 70px; }
+::placeholder { color: var(--muted); opacity: 0.8; }
+
+/* ---------- Переключатель (checkbox с role="switch") ---------- */
+.switch {
+  appearance: none;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--border);
+  border: var(--border-width) solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+.switch:checked { background: var(--accent); border-color: var(--accent); }
+.switch:checked::after { transform: translateX(18px); }
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* ---------- Ползунок размера текста ---------- */
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.range-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none; /* ссылка, оформленная как кнопка (<a class="btn">), без подчёркивания */
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-outline { background: var(--surface); color: var(--accent); }
+.btn-outline:hover { background: var(--accent-soft); }
+.btn-danger { background: var(--surface); color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: var(--danger-soft); }
+.btn-sm { padding: 4px 10px; font-size: 0.8125rem; }
+.btn-link { background: none; border: none; color: var(--accent); padding: 0; cursor: pointer; font: inherit; }
+.btn-link:hover { text-decoration: underline; }
+
+/* ---------- Таблицы и списки ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--surface-2); }
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-item:last-child { border-bottom: none; }
+.empty { color: var(--muted); padding: 16px 0; text-align: center; }
+
+/* ---------- Значки ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge-ok { background: var(--ok-soft); color: var(--ok); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-critical { background: var(--danger-soft); color: var(--danger); }
+.badge-info { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Тревоги ---------- */
+.alert-item { border-left: 4px solid var(--warning); padding-left: 12px; }
+.alert-item.critical { border-left-color: var(--danger); background: linear-gradient(90deg, var(--danger-soft), transparent 60%); }
+
+/* ---------- Показатели ---------- */
+.vitals-now { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.vital-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.vital-tile .value { font-size: 1.375rem; font-weight: 700; }
+.vital-tile .label { font-size: 0.75rem; color: var(--muted); }
+.vital-tile.out { background: var(--danger-soft); border-color: var(--danger); }
+@media (max-width: 600px) { .vitals-now { grid-template-columns: repeat(2, 1fr); } }
+.chart-box { position: relative; height: 280px; }
+
+/* ---------- Карточки статистики ---------- */
+.kpi .value { font-size: 1.75rem; font-weight: 700; }
+.kpi .label { color: var(--muted); font-size: 0.8125rem; }
+
+/* ---------- Слоты записи ---------- */
+.slots { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
+.slot:hover { border-color: var(--accent); }
+.slot.selected { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* ---------- Койки ---------- */
+.ward { margin-bottom: 12px; }
+.beds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.bed {
+  width: 150px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+  font-size: 0.8125rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font-family: inherit;
+}
+.bed.occupied { border-style: solid; border-color: var(--accent); background: var(--accent-soft); cursor: pointer; }
+.bed.occupied:hover { filter: brightness(1.08); }
+.bed .no { font-weight: 600; display: block; color: var(--muted); font-size: 0.75rem; }
+
+/* ---------- Динамические строки формы (диагнозы, назначения) ---------- */
+.dyn-row { display: grid; gap: 8px; margin-bottom: 8px; align-items: center; }
+.dyn-row.diagnosis { grid-template-columns: 110px 1fr auto; }
+.dyn-row.prescription { grid-template-columns: 1.4fr 1fr 80px 80px auto; }
+@media (max-width: 600px) { .dyn-row.prescription { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Страница входа ---------- */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-title { text-align: center; margin-bottom: 20px; }
+.auth-title .brand { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+
+/* ---------- Сообщения ---------- */
+.message { padding: 10px 12px; border-radius: 8px; font-size: 0.875rem; margin-bottom: 12px; }
+.message.error { background: var(--danger-soft); color: var(--danger); }
+.toast-box { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+.toast {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--surface);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  max-width: 360px;
+  font-size: 0.875rem;
+}
+.toast.error { background: var(--danger); }
+.toast.ok { background: var(--ok); }
+
+/* ---------- Окно «Профиль» (нативный <dialog>) ---------- */
+.profile-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border: none;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  background: var(--surface);
+  color: var(--text);
+}
+:root[data-contrast="on"] .profile-dialog { border: var(--border-width) solid var(--border); }
+.profile-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+
+/* Кнопка настроек отображения на странице входа (там нет шапки) */
+.page-tools { position: fixed; top: 16px; right: 16px; z-index: 5; }
+.profile-dialog hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.profile-dialog .stack > .field { margin-bottom: 0; }
+
+.record { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.record:last-child { border-bottom: none; }
+.record ul { margin: 4px 0 0; padding-left: 18px; }

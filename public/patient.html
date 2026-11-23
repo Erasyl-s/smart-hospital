@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет пациента — Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Тема и размер текста — до отрисовки страницы, чтобы не было мигания -->
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Smart Hospital<span>Кабинет пациента</span></div>
+    <div class="userbox" id="userbox"></div>
+  </header>
+
+  <main class="container grid grid-2">
+    <section class="card">
+      <h2>Мои записи</h2>
+      <div id="upcoming"></div>
+      <details style="margin-top:12px">
+        <summary class="muted small" style="cursor:pointer">История приёмов</summary>
+        <div id="past" class="table-wrap" style="margin-top:8px"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Запись к врачу</h2>
+      <form id="booking">
+        <div class="grid grid-2" style="gap:12px">
+          <div class="field">
+            <label for="specialty">Специальность</label>
+            <select id="specialty" required><option value="">— выберите —</option></select>
+          </div>
+          <div class="field">
+            <label for="doctor">Врач</label>
+            <select id="doctor" required disabled><option value="">— сначала специальность —</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="date">Дата</label>
+          <input id="date" type="date" required>
+        </div>
+        <div class="field">
+          <label>Свободное время</label>
+          <div id="slots" class="slots"><span class="muted small">Выберите врача и дату</span></div>
+        </div>
+        <div class="field">
+          <label for="reason">Причина обращения</label>
+          <input id="reason" maxlength="500" placeholder="Например: плановый осмотр">
+        </div>
+        <button class="btn" type="submit" id="book-btn" disabled>Записаться</button>
+      </form>
+    </section>
+
+    <section class="card span-2" id="vitals-card">
+      <div class="card-header">
+        <h2>Мои показатели</h2>
+        <div id="vitals-controls"></div>
+      </div>
+      <div id="vitals"></div>
+    </section>
+
+    <section class="card span-2">
+      <h2>Моя медкарта</h2>
+      <div id="records"></div>
+    </section>
+  </main>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/vitals-chart.js"></script>
+  <script src="/js/patient.js"></script>
+</body>
+</html>
