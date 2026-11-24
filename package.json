@@ -14,7 +14,7 @@
     "simulator": "node scripts/simulator.js",
     "test": "node --test --test-concurrency=1 tests/",
     "listing": "node scripts/listing.js",
-    "tunnel": "cloudflared tunnel --url http://localhost:3000"
+    "tunnel": "cloudflared tunnel --protocol http2 --url http://localhost:3000"
   },
   "engines": {
     "node": ">=22"

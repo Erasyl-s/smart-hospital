@@ -15,11 +15,14 @@ router.get('/stream', async (req, res) => {
     ? String((await Doctor.findById(req.user.profileId).select('departmentId').lean())?.departmentId ?? '')
     : null;
 
-  res.set({
+  // Заголовки — через writeHead: ровно «text/event-stream», без приписки charset, которую добавил бы res.set.
+  // Замечание: быстрые туннели Cloudflare (trycloudflare.com) потоки SSE не пропускают —
+  // через них страница сама переходит на частый опрос (см. public/js/doctor.js)
+  res.writeHead(200, {
     'Content-Type': 'text/event-stream', // формат SSE
-    'Cache-Control': 'no-cache',
+    'Cache-Control': 'no-cache, no-transform', // no-transform — прокси не должен сжимать/копить ответ
     Connection: 'keep-alive',
-    'X-Accel-Buffering': 'no', // прокси не должен копить ответ в буфере
+    'X-Accel-Buffering': 'no', // то же для nginx
   });
   res.flushHeaders();
   res.write('retry: 5000\n\n'); // при обрыве браузер переподключится через 5 с

@@ -209,13 +209,28 @@ async function saveVisit(event) {
   // (в том числе из Telegram или другим врачом). Несколько сигналов подряд → одна перезагрузка списка
   const refreshAlerts = debounce(() => action(loadAlerts)(), 300);
   const refreshCardAlerts = debounce(() => action(loadCardAlerts)(), 300);
+
+  // Если поток недоступен (сеть, прокси или быстрый туннель Cloudflare, который не пропускает SSE),
+  // переходим на опрос раз в 5 секунд, а как только поток подключится — выключаем опрос
+  let fastPoll = null;
+  let live = false;
+  function setFallback(on) {
+    if (on && !fastPoll) fastPoll = setInterval(() => action(loadAlerts)(), 5000);
+    if (!on && fastPoll) { clearInterval(fastPoll); fastPoll = null; }
+    $('live-status').textContent = on ? 'обновление раз в 5 с' : '● в реальном времени';
+  }
+
   subscribeAlerts((event) => {
     refreshAlerts();
     if (currentPatient && event.patientId === currentPatient._id) refreshCardAlerts();
     if (event.kind === 'created' && event.level === 'critical') toast('‼ Новая критическая тревога', 'error');
   }, (online) => {
-    $('live-status').textContent = online ? '● в реальном времени' : 'переподключение…';
+    live = online;
+    setFallback(!online);
   });
+  // Поток может «висеть», не присылая ни события, ни ошибки (так ведёт себя буферизующий прокси) —
+  // поэтому, если за 5 секунд он не подключился, тоже включаем опрос
+  setTimeout(() => { if (!live) setFallback(true); }, 5000);
   // Поток подключается параллельно с загрузкой списков, а не после неё
   await Promise.all([loadAlerts(), loadToday(), loadPatients()]).catch((err) => toast(err.message, 'error'));
 
